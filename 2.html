@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sampul Buku Ulang Tahun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9ec0, #ffd1dc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .book-container {
+      width: 320px;
+      height: 440px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff6b9d, #ff9ec0);
+      border-radius: 12px;
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+      font-family: 'Dancing Script', cursive;
+      letter-spacing: 1px;
+    }
+
+    .main-text {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 25px 0;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-top: 20px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      font-weight: 400;
+    }
+
+    .border-decoration {
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .corner-tl {
+      top: 15px;
+      left: 15px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: 15px;
+      right: 15px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: 15px;
+      left: 15px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: 15px;
+      right: 15px;
+      border-left: none;
+      border-top: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="book-container">
+    <div class="cover">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      
+      <div class="border-decoration"></div>
+      
+      <div class="title">🎉 HAPPY BIRTHDAY 🎉</div>
+      <div class="main-text">✨ coba buka ✨</div>
+      <div class="subtitle">Selamat Ulang Tahun</div>
+    </div>
+  </div>
+</body>
+</html>

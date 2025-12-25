@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ulang Tahun Spesial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    /* Halaman 1 - Animasi Kado */
+    #page1 {
+      background-color: #ffd8e1;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 10;
+    }
+
+    #page1.hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #912e5f;
+      margin-bottom: 20px;
+    }
+
+    .gift {
+      font-size: 90px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .gift:hover {
+      transform: scale(1.1);
+    }
+
+    .click-text {
+      margin-top: 10px;
+      color: #a84c6f;
+      font-weight: 500;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Efek partikel jatuh */
+    .heart-fall {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.8;
+      animation: floatDown linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Halaman 2 - Sampul Buku Ulang Tahun */
+    #page2 {
+      background: linear-gradient(135deg, #ff9ec0, #ffd1dc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    #page2.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .book-container {
+      width: 320px;
+      height: 440px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff6b9d, #ff9ec0);
+      border-radius: 12px;
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+      font-family: 'Dancing Script', cursive;
+      letter-spacing: 1px;
+    }
+
+    .main-text {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 25px 0;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      font-weight: 500;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 
+          0 0 5px #fff,
+          0 0 10px #fff,
+          0 0 15px #ff69b4,
+          0 0 20px #ff69b4,
+          0 0 25px #ff69b4,
+          0 0 30px #ff69b4,
+          0 0 35px #ff69b4;
+      }
+      to {
+        text-shadow: 
+          0 0 10px #fff,
+          0 0 20px #fff,
+          0 0 30px #ff1493,
+          0 0 40px #ff1493,
+          0 0 50px #ff1493,
+          0 0 60px #ff1493,
+          0 0 70px #ff1493;
+      }
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-top: 20px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      font-weight: 400;
+    }
+
+    .border-decoration {
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .corner-tl {
+      top: 15px;
+      left: 15px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: 15px;
+      right: 15px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: 15px;
+      left: 15px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: 15px;
+      right: 15px;
+      border-left: none;
+      border-top: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman 1: Animasi Kado -->
+  <div id="page1">
+    <h1>🎂 Selamat Datang 🎂</h1>
+    <div class="gift" id="giftBox">🎁</div>
+    <div class="click-text">klik kadonya 💝</div>
+  </div>
+
+  <!-- Halaman 2: Sampul Buku Ulang Tahun -->
+  <div id="page2">
+    <div class="book-container">
+      <div class="cover">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        
+        <div class="border-decoration"></div>
+        
+        <div class="title">🎉 HAPPY BIRTHDAY 🎉</div>
+        <div class="main-text">✨ coba buka ✨</div>
+        <div class="subtitle">Selamat Ulang Tahun</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const giftBox = document.getElementById('giftBox');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+
+    function spawnHearts(total = 20) {
+      let count = 0;
+      const interval = setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-fall');
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+        heart.style.fontSize = (20 + Math.random() * 15) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+        count++;
+        if (count > total) clearInterval(interval);
+      }, 300);
+    }
+
+    // Hujan hati otomatis saat halaman dimuat
+    window.addEventListener('load', () => {
+      spawnHearts(15);
+    });
+
+    // Hujan hati tambahan dan transisi ke halaman 2 saat kado diklik
+    giftBox.addEventListener('click', () => {
+      spawnHearts(10);
+      
+      // Tambahkan efek animasi sebelum transisi
+      giftBox.style.transform = 'scale(1.5) rotate(15deg)';
+      
+      setTimeout(() => {
+        // Sembunyikan halaman 1 dan tampilkan halaman 2
+        page1.classList.add('hidden');
+        
+        setTimeout(() => {
+          page2.classList.add('show');
+        }, 500);
+      }, 800);
+    });
+  </script>
+</body>
+</html>
